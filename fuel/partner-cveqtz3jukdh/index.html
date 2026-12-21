@@ -1,0 +1,326 @@
+<!-- © 2026 GoElev8.ai | Aaron Bryant. All rights reserved. Unauthorized use prohibited. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="referrer" content="no-referrer"/>
+  <title>WillPower Fuel: how it works for you, Will</title>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Barlow:wght@300;400&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* Private page for Coach Will. Same palette and fonts as the site,
+       laid out like a printable one-pager: clean sections, phone first. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:   #0b0b0b;
+      --char:    #161616;
+      --dark:    #202020;
+      --mid:     #2a2a2a;
+      --border:  #363636;
+      --silver:  #808080;
+      --light:   #b8b8b8;
+      --white:   #f2f2f2;
+      --fire:    #FF6B00;
+      --fire-hi: #FF8633;
+    }
+    body {
+      background: var(--black); color: var(--white);
+      font-family: 'Barlow', sans-serif; font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--fire-hi); text-underline-offset: 3px; }
+    /* Inline links in body copy still get a 44px tap area. */
+    .page p a, .page li a { display: inline-block; padding: 12px 0; margin: -12px 0; min-height: 44px; line-height: 20px; }
+    :focus-visible { outline: 2px solid var(--fire-hi); outline-offset: 3px; }
+    strong { font-weight: 400; color: var(--white); }
+
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+    }
+    .top img { height: 28px; width: auto; display: block; }
+    .top .private {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--silver); border: 1px solid var(--border); padding: 4px 8px;
+    }
+
+    .page { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
+
+    header.hd { padding: 48px 0 36px; border-bottom: 1px solid var(--border); }
+    .ey {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.7rem; letter-spacing: 0.42em; text-transform: uppercase;
+      color: var(--fire);
+    }
+    header.hd h1 {
+      font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+      font-size: clamp(2.6rem, 9vw, 4.2rem); line-height: 0.95; letter-spacing: 0.03em;
+      margin: 14px 0 16px;
+    }
+    header.hd p { font-size: 1.08rem; color: var(--light); max-width: 56ch; }
+
+    section.blk { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    section.blk:last-of-type { border-bottom: 0; }
+    section.blk h2 {
+      font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+      font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1; letter-spacing: 0.04em;
+      margin: 10px 0 18px;
+    }
+    section.blk p, section.blk li { font-size: 1.02rem; color: var(--light); }
+    section.blk p + p { margin-top: 12px; }
+    .note { font-size: 0.9rem !important; color: var(--silver) !important; }
+
+    /* Link + QR */
+    .share { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    @media (min-width: 620px) { .share { grid-template-columns: 1fr 200px; } }
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+    .link-row output {
+      flex: 1 1 220px; min-width: 0; min-height: 48px;
+      display: flex; align-items: center;
+      padding: 10px 14px; background: var(--char); border: 1px solid var(--border);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 1.1rem;
+      letter-spacing: 0.02em; color: var(--white); overflow-wrap: anywhere;
+    }
+    @media (max-width: 480px) {
+      .link-row output { flex-basis: 100%; font-size: 1rem; letter-spacing: 0; }
+      .link-row .btn { flex: 1 1 100%; }
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; min-width: 44px; padding: 10px 22px;
+      background: var(--fire); color: var(--black); border: 0; cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+    .copied { min-height: 1.4em; margin-top: 8px; font-size: 0.9rem; color: var(--fire-hi); }
+    .qr { background: #fff; padding: 12px; width: 200px; max-width: 100%; justify-self: center; }
+    .qr img { display: block; width: 100%; height: auto; }
+    .qr-cap { text-align: center; font-size: 0.8rem; color: var(--silver); margin-top: 6px; }
+
+    /* Pay table */
+    .big {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 500;
+      font-size: clamp(1.3rem, 4vw, 1.6rem) !important; line-height: 1.35;
+      color: var(--white) !important;
+    }
+    .big strong { color: var(--fire); font-weight: 600; }
+    .tbl-wrap { margin: 22px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--silver);
+    }
+    td { color: var(--light); }
+    td:first-child { color: var(--white); }
+    td.you { color: var(--fire-hi); font-weight: 400; }
+    @media (max-width: 480px) {
+      th, td { padding: 10px 6px; font-size: 0.92rem; }
+    }
+    ul.dots { list-style: none; margin-top: 14px; }
+    ul.dots li { position: relative; padding: 6px 0 6px 22px; }
+    ul.dots li::before {
+      content: ''; position: absolute; left: 3px; top: 15px;
+      width: 8px; height: 8px; background: var(--fire); transform: rotate(45deg);
+    }
+
+    .earn { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 22px 0 18px; }
+    @media (min-width: 560px) { .earn { grid-template-columns: repeat(3, 1fr); } }
+    .earn > div { background: var(--char); border: 1px solid var(--border); padding: 16px 16px 14px; }
+    .earn .n {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--silver);
+    }
+    .earn .m { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; line-height: 1.05; color: var(--white); margin-top: 4px; }
+    .earn .y { font-size: 0.92rem; color: var(--light); }
+
+    /* Weigh-in dates */
+    .dates { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; margin: 18px 0 6px; }
+    @media (min-width: 560px) { .dates { grid-template-columns: repeat(2, 1fr); } }
+    .dates li {
+      background: var(--char); border-left: 3px solid var(--fire);
+      padding: 10px 14px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 1.15rem; letter-spacing: 0.03em; color: var(--white);
+    }
+    .wi-note { display: block; font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 0.85rem; letter-spacing: 0; color: var(--light); }
+
+    ol.part { margin: 10px 0 0 1.2em; }
+    ol.part li { padding: 5px 0 5px 6px; }
+    ol.part li::marker { color: var(--fire); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; }
+
+
+    footer {
+      border-top: 1px solid var(--border); background: #070707;
+      padding: 18px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    footer p { font-size: 0.7rem; color: #8a8a8a; }
+    footer a { color: var(--silver); text-decoration: none; }
+    footer a:hover { color: var(--fire); }
+
+    @media print {
+      :root { --black: #fff; --char: #f4f4f4; --border: #ccc; --white: #111; --light: #333; --silver: #555; }
+      body { background: #fff; color: #111; }
+      .top, footer { background: #fff; }
+      .top img { filter: invert(1); }
+      .btn, .copied, .link-row .btn { display: none !important; }
+      section.blk { break-inside: avoid; }
+      a { color: #111; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top">
+  <img src="/wpff-logo-white-trim.png" alt="Will Power Fitness Factory"/>
+  <span class="private">Private · for Will</span>
+</div>
+
+<main class="page">
+
+  <!-- 1. Header -->
+  <header class="hd">
+    <span class="ey">WillPower Fuel</span>
+    <h1>WillPower Fuel: how it works for you, Will</h1>
+    <p>Your AI nutrition coach for your clients, built in your brand. Here's how you get paid and how weigh-ins work.</p>
+  </header>
+
+  <!-- 2. Link + QR -->
+  <section class="blk" id="link">
+    <span class="ey">Your link</span>
+    <h2>Share this link</h2>
+    <div class="share">
+      <div>
+        <div class="link-row">
+          <output id="fuel-link">https://willpowerfitnessfactory.com/fuel</output>
+          <button class="btn" type="button" id="copy-link">Copy</button>
+        </div>
+        <p class="copied" id="copied" role="status" aria-live="polite"></p>
+        <p>It's your sales page: it explains the app and takes people straight to checkout. Put it in your Instagram bio, your texts and your emails.</p>
+      </div>
+      <div>
+        <div class="qr"><img src="/fuel/partner-cveqtz3jukdh/qr.svg" width="176" height="176" alt="QR code for willpowerfitnessfactory.com/fuel"/></div>
+        <p class="qr-cap">Scan to open the page</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How you get paid -->
+  <section class="blk" id="pay">
+    <span class="ey">How you get paid</span>
+    <h2>$5 a member, every month</h2>
+    <p class="big">You earn <strong>$5 a month for every member who signs up and keeps their plan active.</strong> Every paying member in WillPower Fuel counts.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Member's plan</th><th scope="col">Member pays</th><th scope="col">You get</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Monthly</td><td>$19.99/month</td><td class="you">$5 each month</td></tr>
+          <tr><td>3 months</td><td>$50 every 3 months</td><td class="you">$15 each time they pay ($5 × 3)</td></tr>
+          <tr><td>Yearly</td><td>$150/year</td><td class="you">$60 each time they pay ($5 × 12)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="dots">
+      <li>It's automatic. Every time a member pays, your share goes straight to your Stripe account, and Stripe deposits it to your bank on its regular payout schedule. You don't invoice anyone.</li>
+      <li>Stripe's processing fees come out of GoElev8.ai's side, never out of your $5.</li>
+      <li>If a member cancels or a payment fails, that member stops counting until they pay again. If a payment is refunded or disputed, your share of that payment is reversed.</li>
+      <li>Members you set up for free (comped or coached) don't earn the $5, since they don't pay.</li>
+    </ul>
+
+    <div class="earn" aria-label="Earnings examples">
+      <div><span class="n">10 members</span><div class="m">$50/mo</div><div class="y">$600 a year</div></div>
+      <div><span class="n">25 members</span><div class="m">$125/mo</div><div class="y">$1,500 a year</div></div>
+      <div><span class="n">50 members</span><div class="m">$250/mo</div><div class="y">$3,000 a year</div></div>
+    </div>
+    <p class="note">Quarterly and yearly members pay you their share upfront: $15 or $60 when they pay.</p>
+    <p class="note">Examples are illustrative, not a guarantee. What you earn depends on how many members you sign up and keep active.</p>
+    <p class="note">This is income to you; Stripe may send you a 1099-K. Check with your tax preparer.</p>
+  </section>
+
+  <!-- 4. Weigh-in dates -->
+  <section class="blk" id="weighins">
+    <span class="ey">Weigh-in dates</span>
+    <h2>The 1st of every month</h2>
+    <p>Official weigh-ins are on the <strong>1st of every month</strong>. Members weigh in first thing in the morning, before breakfast, on the same scale, and log it in the app. The app reminds them that morning.</p>
+    <p>New members can join any day. They log a starting weight at sign-up, and their first official weigh-in is the next 1st.</p>
+    <p>Members also get a quick weekly weigh-in reminder every Monday.</p>
+    <p>On the 1st, every member gets a progress report for the month before, and you get a summary table of your whole roster. That morning's official weigh-ins show in the app right away and in next month's report.</p>
+    <ul class="dates" data-weighins="6" data-ny-note="New Year's Day: members can log it any time that day">
+      <li>The 1st of every month</li>
+    </ul>
+    <p class="note">Dates are in St. Louis time.</p>
+  </section>
+
+  <!-- 5. Your part -->
+  <section class="blk" id="your-part">
+    <span class="ey">Your part</span>
+    <h2>What you do</h2>
+    <ol class="part">
+      <li>Share your link and QR code with clients, on Instagram and at the gym.</li>
+      <li>Approve each new member's targets in the Flex Fuel tab at <a href="https://portal.goelev8.ai" target="_blank" rel="noopener">portal.goelev8.ai</a>.</li>
+      <li>Read your Monday digest of anyone who's slipping.</li>
+      <li>Remind clients about the 1st.</li>
+    </ol>
+  </section>
+
+  <!-- 6. Questions -->
+  <section class="blk" id="questions">
+    <span class="ey">Help</span>
+    <h2>Questions?</h2>
+    <p>Text Aaron at <a href="tel:+13146569001">(314) 656-9001</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Will Power Fitness Factory · William Anderson · All rights reserved.</p>
+  <p>Powered by <a href="https://goelev8.ai" target="_blank" rel="noopener">GoElev8.ai</a></p>
+</footer>
+
+<script src="/fuel/weighins.js" defer></script>
+<script>
+  // Copy the landing page link.
+  (function () {
+    var btn = document.getElementById('copy-link');
+    var out = document.getElementById('copied');
+    var url = document.getElementById('fuel-link').textContent.trim();
+    function done(ok) {
+      out.textContent = ok ? 'Copied. Paste it anywhere.' : 'Press and hold the link to copy it.';
+      setTimeout(function () { out.textContent = ''; }, 3000);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
